@@ -22,6 +22,7 @@ const btnSubmitEl     = document.querySelector('#btn-submit');
 const btnCancelEditEl = document.querySelector('#btn-cancel-edit');
 
 const searchInputEl   = document.querySelector('#search-input');
+const sortInputEl     = document.querySelector('#sort-input');
 const filterGroupEl   = document.querySelector('#filter-group');
 const statePanelEl    = document.querySelector('#state-panel');
 const taskListEl      = document.querySelector('#task-list');
@@ -227,7 +228,8 @@ const loadTasks = async () => {
     const requestId = ++latestRequestId;
     const params = new URLSearchParams({
         q: searchInputEl.value.trim(),
-        status: currentFilter
+        status: currentFilter,
+        sort: sortInputEl.value
     });
 
     setViewState('loading');
@@ -404,6 +406,11 @@ filterGroupEl.addEventListener('click', (e) => {
     filterGroupEl.querySelectorAll('.filter-btn').forEach((b) => {
         b.classList.toggle('active', b === btn);
     });
+    loadTasks();
+});
+
+// fitur 3
+sortInputEl.addEventListener('change', () => {
     loadTasks();
 });
 

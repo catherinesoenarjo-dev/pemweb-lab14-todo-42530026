@@ -69,6 +69,14 @@
         <!-- Toolbar Pencarian & Filter Status -->
         <section class="toolbar">
             <input type="search" id="search-input" placeholder="Cari judul atau kategori tugas...">
+
+            <!-- fitur 3 -->
+            <select id="sort-input">
+                <option value="newest">Terbaru</option>
+                <option value="priority">Prioritas Tertinggi</option>
+                <option value="due_date">Tenggat Terdekat</option>
+            </select>
+
             <div class="filter-group" id="filter-group">
                 <button type="button" class="filter-btn active" data-status="all">Semua</button>
                 <button type="button" class="filter-btn" data-status="active">Aktif</button>

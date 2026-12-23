@@ -44,6 +44,17 @@ app.get('/api/tasks', async (req, res) => {
         const q = (req.query.q || '').trim();
         const status = (req.query.status || 'all').toLowerCase();
 
+        // fitur 3
+        const sort = req.query.sort || 'newest';
+
+        let orderBy = 'is_done ASC, created_at DESC, id DESC';
+
+        if (sort === 'priority') {
+            orderBy = "FIELD(priority, 'Tinggi', 'Sedang', 'Rendah') ASC, id DESC";
+        } else if (sort === 'due_date') {
+            orderBy = 'due_date IS NULL ASC, due_date ASC, id DESC';
+        }
+
         const conditions = [];
         const params = [];
 
@@ -64,7 +75,7 @@ app.get('/api/tasks', async (req, res) => {
             SELECT id, title, category, priority, due_date, is_done, created_at
             FROM tasks
             ${whereClause}
-            ORDER BY is_done ASC, created_at DESC, id DESC
+            ORDER BY ${orderBy}
         `;
 
         const [rows] = await db.execute(sql, params);

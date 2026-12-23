@@ -177,6 +177,22 @@ const renderTasks = (tasks) => {
             duePill.className = 'pill';
             duePill.textContent = `Tenggat: ${task.due_date}`;
             meta.appendChild(duePill);
+
+        //fitur 1
+            const hariIni = new Date();
+            hariIni.setHours(0, 0, 0, 0);
+
+            const deadline = new Date(task.due_date + 'T00:00:00');
+
+            if (!isDone && deadline < hariIni) {
+                li.classList.add('terlambat');
+
+                const terlambatPill = document.createElement('span');
+                terlambatPill.className = 'pill pill-terlambat';
+                terlambatPill.textContent = 'Terlambat';
+
+                meta.appendChild(terlambatPill);
+            }
         }
 
         info.append(titleEl, meta);
